@@ -71,6 +71,11 @@
             android:theme="@style/Theme.Idroid"
             android:taskAffinity="io.github.mabramson1.orchard.settings"
             android:screenOrientation="portrait" />
+        <!-- The App Library's daily look for updates (LibraryUpdateJob). -->
+        <service
+            android:name=".LibraryUpdateJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
         <!-- The App Library's downloads finishing while it is closed (LibraryDownloads.Done). -->
         <receiver
             android:name=".LibraryDownloads$Done"

@@ -284,7 +284,7 @@ final class Ui {
     }
 
     /** The hairline above a row, inset from the card's edge, when the card already has one. */
-    private void separator(LinearLayout group) {
+    void separator(LinearLayout group) {
         if (group.getChildCount() == 0) return;
         View v = new View(a);
         v.setBackgroundColor(line);
@@ -304,7 +304,7 @@ final class Ui {
         return chevron;
     }
 
-    private Drawable ripple() {
+    Drawable ripple() {
         return new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), null,
                 new ColorDrawable(textPrimary));
     }

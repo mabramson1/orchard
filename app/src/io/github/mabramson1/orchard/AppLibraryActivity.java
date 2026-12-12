@@ -14,7 +14,10 @@ import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
 import android.view.Gravity;
+import android.graphics.drawable.GradientDrawable;
+import android.view.View;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -44,6 +47,8 @@ public final class AppLibraryActivity extends Activity {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Map<String, AppSources.Source> sources = new HashMap<>();
     private final Map<Long, TextView> progressRows = new HashMap<>();
+    private final java.util.Set<Long> verifying = new java.util.HashSet<>();
+    private LibraryStatus status;
     private boolean refreshing;
     private String query = "";
 
@@ -126,6 +131,7 @@ public final class AppLibraryActivity extends Activity {
         for (String url : AppSources.urls(this)) sources.put(url, AppSources.cached(this, url));
         render();
         refresh();
+        LibraryUpdateJob.schedule(this);
     }
 
     @Override protected void onResume() {
@@ -169,9 +175,63 @@ public final class AppLibraryActivity extends Activity {
         return out;
     }
 
+    /** The version on iOS as far as the library knows, file-safe (LibraryStatus), or null. */
+    private String installed(AppSources.App a) {
+        String v = status == null ? AppSources.sentVersion(this, a.bundleId) : status.installed(this, a.bundleId);
+        return v == null ? null : LibraryStatus.clean(v);
+    }
+
     private boolean hasUpdate(AppSources.App a) {
-        String sent = AppSources.installedVersion(this, a.bundleId);
-        return sent != null && a.latest() != null && AppSources.newer(a.latest().version, sent);
+        String have = installed(a);
+        return have != null && a.latest() != null && AppSources.newer(LibraryStatus.clean(a.latest().version), have);
+    }
+
+    /** An app's row: icon, name, and a line under it; returns that line. */
+    private TextView appRow(LinearLayout group, AppSources.App a, String detail) {
+        ui.separator(group);
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+        r.setBackground(ui.ripple());
+        r.setOnClickListener(v -> show(a));
+        ImageView icon = new ImageView(this);
+        GradientDrawable plate = new GradientDrawable();
+        plate.setColor(0x22FFFFFF);
+        plate.setCornerRadius(ui.dp(10));
+        icon.setBackground(plate);
+        icon.setClipToOutline(true);
+        int px = ui.dp(44);
+        LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(px, px);
+        ip.rightMargin = ui.dp(12);
+        r.addView(icon, ip);
+        AppIcons.load(this, a.iconUrl, icon, px);
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView name = new TextView(this);
+        name.setText(a.name);
+        name.setTextSize(17);
+        name.setTextColor(ui.textPrimary);
+        name.setSingleLine();
+        texts.addView(name);
+        TextView d = new TextView(this);
+        d.setText(detail);
+        d.setTextSize(13);
+        d.setTextColor(ui.textSecondary);
+        d.setMaxLines(2);
+        texts.addView(d);
+        r.addView(texts, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        group.addView(r);
+        return d;
+    }
+
+    /** What iOS's installer last said of an app, for its row; null if nothing. */
+    private String stateLine(AppSources.App a) {
+        LibraryStatus.Entry e = status == null ? null : status.get(a.bundleId);
+        if (e != null && e.busy()) return getString(R.string.library_state_installing, e.version);
+        if (e != null && e.failed()) return getString(R.string.library_state_failed, e.version);
+        String have = installed(a);
+        if (have == null) return null;
+        return getString(e != null && e.installed != null ? R.string.library_state_installed : R.string.library_sent, have);
     }
 
     // ---- the page ----
@@ -193,13 +253,13 @@ public final class AppLibraryActivity extends Activity {
         }
 
         List<AppSources.App> apps = allApps();
+        status = LibraryStatus.read(this, apps);
         List<AppSources.App> updates = new ArrayList<>();
         for (AppSources.App a : apps) if (hasUpdate(a) && a.matches(query)) updates.add(a);
         if (!updates.isEmpty()) {
             LinearLayout g = ui.card(body, getString(R.string.library_updates, updates.size()));
             for (AppSources.App a : updates) {
-                ui.row(g, a.name, getString(R.string.library_update_detail,
-                        AppSources.installedVersion(this, a.bundleId), a.latest().version), v -> show(a));
+                appRow(g, a, getString(R.string.library_update_detail, installed(a), a.latest().version));
             }
             ui.row(g, getString(R.string.library_update_all), null, v -> {
                 for (AppSources.App a : updates) download(a, a.latest());
@@ -211,13 +271,13 @@ public final class AppLibraryActivity extends Activity {
         for (AppSources.App a : apps) {
             if (!a.matches(query)) continue;
             AppSources.Version v = a.latest();
-            String sent = AppSources.installedVersion(this, a.bundleId);
             StringBuilder d = new StringBuilder();
             if (!a.developer.isEmpty()) d.append(a.developer).append(" · ");
             d.append(v.version);
             if (v.size > 0) d.append(" · ").append(Setup.bytes(v.size));
-            if (sent != null) d.append(" · ").append(getString(R.string.library_sent, sent));
-            ui.row(g, a.name, d.toString(), x -> show(a));
+            String state = stateLine(a);
+            if (state != null) d.append("\n").append(state);
+            appRow(g, a, d.toString());
             shown++;
         }
         if (shown == 0) {
@@ -249,6 +309,8 @@ public final class AppLibraryActivity extends Activity {
             ui.row(g, name, detail, v -> confirmRemove(url, name));
         }
         ui.row(g, getString(R.string.library_add_source), getString(R.string.library_add_source_detail), v -> addSource());
+        ui.switchRow(g, getString(R.string.library_daily), getString(R.string.library_daily_detail),
+                LibraryUpdateJob.enabled(this), (b, on) -> LibraryUpdateJob.setEnabled(this, on));
         ui.footer(g, getString(R.string.library_note));
     }
 
@@ -271,12 +333,14 @@ public final class AppLibraryActivity extends Activity {
         boolean changed = false;
         for (LibraryDownloads.State s : LibraryDownloads.pending(this)) {
             if (s.status == DownloadManager.STATUS_SUCCESSFUL) {
-                if (LibraryDownloads.install(this, s)) {
-                    Toast.makeText(this, getString(R.string.library_installing, s.name), Toast.LENGTH_SHORT).show();
-                } else {
-                    LibraryDownloads.cancel(this, s.id);
+                if (verifying.add(s.id)) {
+                    TextView row = progressRows.get(s.id);
+                    if (row != null) row.setText(R.string.library_status_verifying);
+                    new Thread(() -> {
+                        boolean ok = LibraryDownloads.verified(s);
+                        main.post(() -> finished(s, ok));
+                    }, "library-verify").start();
                 }
-                changed = true;
                 continue;
             }
             TextView row = progressRows.get(s.id);
@@ -284,6 +348,25 @@ public final class AppLibraryActivity extends Activity {
             else row.setText(describe(s));
         }
         if (changed || progressRows.size() != LibraryDownloads.pending(this).size()) render();
+    }
+
+    /** A download checked: to iOS's installer, or thrown away if it is not the file its source named. */
+    private void finished(LibraryDownloads.State s, boolean ok) {
+        verifying.remove(s.id);
+        if (isDestroyed()) return;
+        if (!ok) {
+            LibraryDownloads.reject(this, s);
+            new AlertDialog.Builder(this, R.style.Idroid_Dialog)
+                    .setTitle(getString(R.string.library_check_failed, s.name))
+                    .setMessage(R.string.library_check_failed_body)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+        } else if (LibraryDownloads.install(this, s)) {
+            Toast.makeText(this, getString(R.string.library_installing, s.name), Toast.LENGTH_SHORT).show();
+        } else {
+            LibraryDownloads.cancel(this, s.id);
+        }
+        render();
     }
 
     // ---- actions ----
@@ -307,7 +390,10 @@ public final class AppLibraryActivity extends Activity {
         t.setPadding(ui.dp(20), ui.dp(8), ui.dp(20), 0);
         ScrollView s = new ScrollView(this);
         s.addView(t);
-        String sent = AppSources.installedVersion(this, a.bundleId);
+        LibraryStatus.Entry e = status == null ? null : status.get(a.bundleId);
+        if (e != null && e.failed() && !e.detail.isEmpty())
+            text.insert(0, getString(R.string.library_state_failed, e.version) + ": " + e.detail + "\n\n");
+        String sent = installed(a);
         int action = sent == null ? R.string.library_install
                 : hasUpdate(a) ? R.string.library_update : R.string.library_reinstall;
         AlertDialog.Builder b = new AlertDialog.Builder(this, R.style.Idroid_Dialog)
@@ -332,7 +418,7 @@ public final class AppLibraryActivity extends Activity {
     }
 
     private void download(AppSources.App a, AppSources.Version v) {
-        long id = LibraryDownloads.start(this, v.url, a.bundleId, v.version, a.name);
+        long id = LibraryDownloads.start(this, v.url, a.bundleId, v.version, a.name, v.sha256);
         Toast.makeText(this, id < 0 ? getString(R.string.library_status_failed)
                 : getString(R.string.library_download_started, a.name), Toast.LENGTH_SHORT).show();
         render();
@@ -353,7 +439,7 @@ public final class AppLibraryActivity extends Activity {
                     int q = name.indexOf('?');
                     if (q >= 0) name = name.substring(0, q);
                     if (name.isEmpty()) name = "app.ipa";
-                    long id = LibraryDownloads.start(this, url, "url." + Integer.toHexString(url.hashCode()), "url", name);
+                    long id = LibraryDownloads.start(this, url, "url." + Integer.toHexString(url.hashCode()), "url", name, "");
                     Toast.makeText(this, id < 0 ? getString(R.string.library_status_failed)
                             : getString(R.string.library_download_started, name), Toast.LENGTH_SHORT).show();
                     render();

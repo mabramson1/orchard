@@ -36,6 +36,8 @@ final class LibraryDownloads {
     /** MainActivity's extra: absolute paths of downloaded IPAs to install (only from dir()). */
     static final String EXTRA_PATHS = "io.github.mabramson1.orchard.library.PATHS";
     private static final String PREFS = "library-downloads", CHANNEL = "library";
+    /** Between bundle ID and version in a download's name ("-" alone is in bundle IDs: UTM-SE). */
+    static final String SEPARATOR = "__";
 
     private LibraryDownloads() {}
 
@@ -52,23 +54,24 @@ final class LibraryDownloads {
     /** A download under way or finished, as DownloadManager has it. */
     static final class State {
         final long id;
-        final String bundleId, version, name;
+        final String bundleId, version, name, sha256;
         int status;            // DownloadManager.STATUS_*
         long done, total;
         String path;
 
-        State(long id, String bundleId, String version, String name) {
+        State(long id, String bundleId, String version, String name, String sha256) {
             this.id = id;
             this.bundleId = bundleId;
             this.version = version;
             this.name = name;
+            this.sha256 = sha256;
         }
     }
 
     /** Starts downloading an app's IPA; its id, or -1 if DownloadManager refused it. */
-    static long start(Context c, String url, String bundleId, String version, String name) {
+    static long start(Context c, String url, String bundleId, String version, String name, String sha256) {
         DownloadManager dm = c.getSystemService(DownloadManager.class);
-        String file = safe(bundleId) + "-" + safe(version) + ".ipa";
+        String file = safe(bundleId) + SEPARATOR + safe(version) + ".ipa";
         new File(dir(c), file).delete();
         DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url))
                 .setTitle(name)
@@ -84,7 +87,8 @@ final class LibraryDownloads {
         } catch (RuntimeException e) {
             return -1;
         }
-        prefs(c).edit().putString(String.valueOf(id), bundleId + "\n" + version + "\n" + name).apply();
+        prefs(c).edit().putString(String.valueOf(id),
+                bundleId + "\n" + version + "\n" + name + "\n" + (sha256 == null ? "" : sha256)).apply();
         return id;
     }
 
@@ -101,8 +105,8 @@ final class LibraryDownloads {
     static State state(Context c, long id) {
         String rec = prefs(c).getString(String.valueOf(id), null);
         if (rec == null) return null;
-        String[] p = rec.split("\n", 3);
-        State s = new State(id, p[0], p.length > 1 ? p[1] : "", p.length > 2 ? p[2] : p[0]);
+        String[] p = rec.split("\n", 4);
+        State s = new State(id, p[0], p.length > 1 ? p[1] : "", p.length > 2 ? p[2] : p[0], p.length > 3 ? p[3] : "");
         DownloadManager dm = c.getSystemService(DownloadManager.class);
         try (Cursor cur = dm.query(new DownloadManager.Query().setFilterById(id))) {
             if (cur == null || !cur.moveToFirst()) {
@@ -125,6 +129,31 @@ final class LibraryDownloads {
 
     private static void forget(Context c, long id) {
         prefs(c).edit().remove(String.valueOf(id)).apply();
+    }
+
+    /**
+     * Does the downloaded file match the SHA-256 its source gave? True when the source gave
+     * none. Reads the whole file: call it off the main thread.
+     */
+    static boolean verified(State s) {
+        if (s.sha256 == null || s.sha256.isEmpty()) return true;
+        if (s.path == null) return false;
+        try (java.io.InputStream in = new java.io.FileInputStream(s.path)) {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] buf = new byte[1 << 16];
+            for (int n; (n = in.read(buf)) > 0; ) md.update(buf, 0, n);
+            StringBuilder hex = new StringBuilder();
+            for (byte b : md.digest()) hex.append(String.format(Locale.ROOT, "%02x", b));
+            return hex.toString().equals(s.sha256);
+        } catch (IOException | java.security.NoSuchAlgorithmException e) {
+            return false;
+        }
+    }
+
+    /** Throws away a download that failed its check: its record and its file. */
+    static void reject(Context c, State s) {
+        cancel(c, s.id);
+        if (s.path != null) new File(s.path).delete();
     }
 
     /**
@@ -179,7 +208,7 @@ final class LibraryDownloads {
         }
     }
 
-    private static String safe(String s) {
+    static String safe(String s) {
         return s.replaceAll("[^A-Za-z0-9._-]", "_");
     }
 
@@ -191,9 +220,35 @@ final class LibraryDownloads {
             if (AppLibraryActivity.visible) return;  // the library installs it itself
             State s = state(c, id);
             if (s == null || s.status != DownloadManager.STATUS_SUCCESSFUL || s.path == null) return;
+            PendingResult result = goAsync();
+            Context app = c.getApplicationContext();
+            new Thread(() -> {
+                try {
+                    ready(app, s, verified(s));
+                } finally {
+                    result.finish();
+                }
+            }, "library-verify").start();
+        }
+
+        private static void ready(Context c, State s, boolean ok) {
+            long id = s.id;
             NotificationManager nm = c.getSystemService(NotificationManager.class);
             nm.createNotificationChannel(new NotificationChannel(CHANNEL, c.getString(R.string.library_title),
                     NotificationManager.IMPORTANCE_DEFAULT));
+            if (!ok) {
+                reject(c, s);
+                Notification n = new Notification.Builder(c, CHANNEL)
+                        .setSmallIcon(android.R.drawable.stat_notify_error)
+                        .setContentTitle(c.getString(R.string.library_check_failed, s.name))
+                        .setContentText(c.getString(R.string.library_check_failed_body))
+                        .setAutoCancel(true)
+                        .build();
+                try {
+                    nm.notify((int) id, n);
+                } catch (SecurityException ignored) { }
+                return;
+            }
             prefs(c).edit().remove(String.valueOf(id)).apply();
             AppSources.markInstalled(c, s.bundleId, s.version);
             Intent open = new Intent(c, MainActivity.class)

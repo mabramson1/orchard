@@ -16,10 +16,21 @@ servers again (about 11 GB), the same way iDroid does.
   with the library closed; if the library is closed when a download finishes, a notification
   installs it when tapped. Apps must be unencrypted IPAs: copies from Apple's App Store are
   FairPlay-encrypted and do not run in iDroid or Orchard.
+- **App Library, round 2.** App icons. Install status comes from iOS's own installer, so a row
+  shows installed, installing or failed and why, and updates compare against what is really on
+  iOS. When a source lists a SHA-256 for a version, the download is checked against it, and a file
+  that fails is deleted. A daily background check posts one notification when apps you installed
+  have new versions (it can be turned off in the library).
+- **From inside iOS.** The quick-actions panel has App Library and Speed buttons.
 - **Speed** (Settings → Speed). Shows whether iOS is drawing on the GPU or the CPU, which
   driver it uses, frames per second, heat and battery saver. Settings: drawing quality (2× or
   3×), a frame-rate cap (60/90/120 Hz or the screen's own rate), and an opt-in to try Mesa
   Turnip on Adreno GPUs. There is a "Restart iOS now" row to apply them, plus tips for the phone.
+- **Speed readout.** An optional pill over iOS showing frames per second, GPU or CPU, and heat.
+- **Driver choice sticks.** Turning Turnip off puts the phone's own driver first again, even if
+  Turnip was the last driver that worked.
+- **Upstream watch.** About shows the iDroid release Orchard is built on, and says so when
+  iDroid has released a newer one.
 - **Galaxy S24 Ultra profile.** On first start on an SM-S928* phone, iOS draws at 2× unless you
   chose otherwise. Much of iOS's drawing here is done on the CPU (RenderBox and Core Graphics
   rasterize in software), so 2× costs about 4/9 of what 3× does.

@@ -33,4 +33,9 @@
     <string name="speed_tips_samsung">• Display › Screen resolution: keep FHD+. QHD+ makes the phone compose 78%% more pixels.\n• Device care › Performance profile, if your phone has it: Standard, not Light.\n• Apps › Orchard › Battery: Unrestricted, so iOS is not slowed when you switch away.\n• Power saving slows the processor and caps the screen at 60 Hz.\n• A hot phone slows itself down (see Heat above).\n• The first time a screen or app opens it can stutter while its graphics are prepared; the next time is faster.</string>
     <string name="speed_tips_general">• Battery saver slows the processor and caps the screen at 60 Hz.\n• Let the app run in the background without battery restrictions.\n• A hot phone slows itself down (see Heat above).\n• The first time a screen or app opens it can stutter while its graphics are prepared; the next time is faster.</string>
     <string name="speed_logs_detail">In Settings: send these if iOS is still slow</string>
+    <string name="speed_hud">Show readout over iOS</string>
+    <string name="speed_hud_detail">Frames a second, GPU or CPU, and heat, at the top of the screen. It counts new frames, so a still screen shows 0. Shows the next time the screen opens.</string>
+    <string name="about_upstream">Built on iDroid %1$s</string>
+    <string name="about_upstream_detail">github.com/tiann/iDroid</string>
+    <string name="about_upstream_newer">iDroid %1$s is out: ask for Orchard to be rebuilt on it</string>
 </resources>

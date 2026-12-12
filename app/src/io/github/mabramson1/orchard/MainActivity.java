@@ -70,7 +70,8 @@ public final class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        SpeedProfile.applyOnce(this);  // Orchard: a known phone's speed defaults, before the first boot reads them
+        SpeedProfile.applyOnce(this);
+        LibraryUpdateJob.schedule(this);  // Orchard: the App Library's daily look for updates  // Orchard: a known phone's speed defaults, before the first boot reads them
         if (Setup.needed(this)) {  // a device not set up yet: the guide first
             startActivity(new android.content.Intent(this, SetupActivity.class));
             finish();
@@ -100,7 +101,7 @@ public final class MainActivity extends Activity {
         else if (mac) setContentView(withMacControls(panel));
         else if (device == Device.PAD) setContentView(panel.withZoomButton());
         else {
-            setContentView(panel);
+            setContentView(SpeedHud.wrap(this, panel));  // Orchard: Speed's readout, when on
             if (hasPip(this)) panel.onLayout(this::updatePip);
         }
         if (Build.VERSION.SDK_INT >= 30) installImmersiveInsetsListener();

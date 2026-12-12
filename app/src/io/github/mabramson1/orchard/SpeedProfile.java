@@ -23,7 +23,7 @@ import android.os.Build;
  */
 final class SpeedProfile {
     static final String PREFS = "speed";
-    static final String FPS_CAP = "fps_cap", PREFER_TURNIP = "prefer_turnip", APPLIED = "applied_profile";
+    static final String FPS_CAP = "fps_cap", PREFER_TURNIP = "driver_first", APPLIED = "applied_profile", HUD = "hud";
     static final int[] CAPS = {0, 60, 90, 120};  // 0: the screen's own rate
 
     private SpeedProfile() {}
@@ -67,12 +67,27 @@ final class SpeedProfile {
         prefs(c).edit().putInt(FPS_CAP, hz).apply();
     }
 
-    static boolean preferTurnip(Context c) {
-        return prefs(c).getBoolean(PREFER_TURNIP, false);
+    /** The GPU driver to try first: "auto" (upstream's choice), "turnip" or "system". */
+    static String driver(Context c) {
+        return prefs(c).getString(PREFER_TURNIP, "auto");
     }
 
+    static boolean preferTurnip(Context c) {
+        return "turnip".equals(driver(c));
+    }
+
+    /** On: Turnip first. Off: the phone's driver first, even if Turnip was the last to work. */
     static void setPreferTurnip(Context c, boolean on) {
-        prefs(c).edit().putBoolean(PREFER_TURNIP, on).apply();
+        prefs(c).edit().putString(PREFER_TURNIP, on ? "turnip" : "system").apply();
+    }
+
+    /** Is Speed's readout shown over iOS (SpeedHud)? */
+    static boolean hud(Context c) {
+        return prefs(c).getBoolean(HUD, false);
+    }
+
+    static void setHud(Context c, boolean on) {
+        prefs(c).edit().putBoolean(HUD, on).apply();
     }
 
     /** The rate the guest is booted at: the screen's allowed rate under the user's cap. */

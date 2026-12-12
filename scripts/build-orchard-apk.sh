@@ -27,6 +27,13 @@ O=build/apk
 : "${VERSION_NAME:=0.0-unknown}"
 : "${VERSION_CODE:=$(git rev-list --count HEAD 2>/dev/null || echo 1)}"
 
+# The app must be the upstream release whose native parts it takes (UpstreamCheck.BASE).
+BASE=$(sed -n 's/.*static final String BASE = "\([^"]*\)".*/\1/p' app/src/io/github/mabramson1/orchard/UpstreamCheck.java)
+if [ -f orchard/UPSTREAM_TAG ] && [ "v$BASE" != "$(cat orchard/UPSTREAM_TAG)" ]; then
+  echo "build-orchard-apk.sh: UpstreamCheck.BASE ($BASE) is not orchard/UPSTREAM_TAG ($(cat orchard/UPSTREAM_TAG))" >&2
+  exit 1
+fi
+
 rm -rf "$O" && mkdir -p "$O/classes" "$O/dex" "$O/gen" "$O/up"
 "$BT/aapt2" compile --dir app/res -o "$O/res.zip"
 # Debuggable like upstream's build (run-as needs it, and it is what upstream tests). DEBUGGABLE=0

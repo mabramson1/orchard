@@ -131,6 +131,8 @@ public final class SpeedActivity extends Activity {
                         b.post(this::render);
                     });
         }
+        ui.switchRow(g, getString(R.string.speed_hud), getString(R.string.speed_hud_detail),
+                SpeedProfile.hud(this), (b, on) -> SpeedProfile.setHud(this, on));
         ui.row(g, getString(R.string.speed_apply), getString(R.string.speed_apply_detail), v -> restartIos());
         ui.footer(g, getString(R.string.speed_settings_note));
 

@@ -318,7 +318,7 @@ public final class SettingsActivity extends Activity {
         ImageView icon = new ImageView(this);
         icon.setImageDrawable(getApplicationInfo().loadIcon(getPackageManager()));
         head.addView(icon, new LinearLayout.LayoutParams(dp(88), dp(88)));
-        TextView name = label(head, "iDroid", 24, WHITE);
+        TextView name = label(head, "Orchard", 24, WHITE);
         name.setTypeface(Typeface.DEFAULT_BOLD);
         name.setPadding(0, dp(10), 0, 0);
         name.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -330,6 +330,14 @@ public final class SettingsActivity extends Activity {
         row(g, getString(R.string.about_site), "idroid.run", v -> UpdateCheck.open(this, SITE));
         row(g, getString(R.string.about_source), "github.com/" + UpdateCheck.REPO, v -> UpdateCheck.open(this, SOURCE));
         row(g, getString(R.string.about_releases), null, v -> UpdateCheck.open(this, SOURCE + "/releases"));
+        // Orchard: the upstream release it is built on, and whether iDroid has a newer one.
+        String known = UpstreamCheck.known(this);
+        TextView upstream = row(g, getString(R.string.about_upstream, UpstreamCheck.BASE),
+                known != null ? getString(R.string.about_upstream_newer, known) : getString(R.string.about_upstream_detail),
+                v -> UpdateCheck.open(this, "https://github.com/" + UpstreamCheck.REPO + "/releases"));
+        UpstreamCheck.check(this, newer -> {
+            if (newer != null && upstream != null) upstream.setText(getString(R.string.about_upstream_newer, newer));
+        });
         paragraph(getString(R.string.about_firmware));
         paragraph(getString(R.string.about_trademark));
     }
@@ -457,7 +465,7 @@ public final class SettingsActivity extends Activity {
     /** This device and app, as a Markdown list: the logs' device.txt. */
     static String device(android.content.Context c) {
         StringBuilder s = new StringBuilder();
-        s.append("- iDroid: ").append(UpdateCheck.currentVersion(c)).append('\n');
+        s.append("- Orchard (iDroid fork): ").append(UpdateCheck.currentVersion(c)).append('\n');
         s.append("- Device: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL)
                 .append(" (").append(Build.DEVICE).append(")\n");
         if (Build.VERSION.SDK_INT >= 31) s.append("- SoC: ").append(Build.SOC_MANUFACTURER).append(' ').append(Build.SOC_MODEL).append('\n');

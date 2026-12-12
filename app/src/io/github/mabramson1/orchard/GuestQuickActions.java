@@ -126,6 +126,11 @@ final class GuestQuickActions {
         LinearLayout middle = row(box);
         button(middle, R.drawable.nav_wifi, R.string.nav_wifi, () -> guest('W'));
         button(middle, R.drawable.nav_location, R.string.nav_location, () -> guest('L'));
+        LinearLayout orchard = row(box);  // Orchard: the App Library and Speed, without leaving iOS for Settings
+        button(orchard, R.drawable.nav_library, R.string.library_title,
+                () -> activity.startActivity(new Intent(activity, AppLibraryActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+        button(orchard, R.drawable.nav_speed, R.string.speed_title,
+                () -> activity.startActivity(new Intent(activity, SpeedActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
         LinearLayout bottom = row(box);
         button(bottom, R.drawable.nav_switch, R.string.nav_switch,
                 () -> activity.startActivity(new Intent(activity, SettingsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));

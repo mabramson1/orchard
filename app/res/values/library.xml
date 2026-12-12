@@ -48,4 +48,17 @@
     <string name="library_update">Update</string>
     <string name="library_reinstall">Reinstall</string>
     <string name="library_other_versions">Other versions</string>
+    <string name="library_state_installing">Installing %1$s in iOS…</string>
+    <string name="library_state_failed">Install of %1$s failed</string>
+    <string name="library_state_installed">Installed %1$s</string>
+    <string name="library_status_verifying">Checking the file…</string>
+    <string name="library_check_failed">%1$s failed its check</string>
+    <string name="library_check_failed_body">The downloaded file is not the one its source lists (its SHA-256 differs), so it was deleted and not installed.</string>
+    <string name="library_daily">Check for updates daily</string>
+    <string name="library_daily_detail">A notification when apps you installed from here have new versions</string>
+    <string name="library_updates_channel">App updates</string>
+    <plurals name="library_updates_ready">
+        <item quantity="one">%1$d app update for iOS</item>
+        <item quantity="other">%1$d app updates for iOS</item>
+    </plurals>
 </resources>

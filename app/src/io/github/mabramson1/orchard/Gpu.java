@@ -212,8 +212,11 @@ final class Gpu {
         boolean carried = carriesTurnip(c);
         boolean last = carried && home != null
                 && Kernel.lines(new File(home, DRIVER)).equals(java.util.Arrays.asList("turnip", stamp(c)));
-        // Orchard: the user asked for Turnip first (SpeedProfile); the device's own still follows.
-        if (carried && SpeedProfile.preferTurnip(c)) last = true;
+        // Orchard: the user's choice in Speed (SpeedProfile.driver) goes first; the other still
+        // follows if its host does not start. "system" also undoes a Turnip that stuck as the last.
+        String choice = SpeedProfile.driver(c);
+        if (carried && "turnip".equals(choice)) last = true;
+        if ("system".equals(choice)) last = false;
         List<Boolean> order = new ArrayList<>();
         order.add(last);
         if (carried) order.add(!last);

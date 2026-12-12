@@ -45,16 +45,17 @@ final class AppSources {
 
     /** One version of an app: where its IPA is. */
     static final class Version {
-        final String version, date, url, notes, minOs;
+        final String version, date, url, notes, minOs, sha256;
         final long size;
 
-        Version(String version, String date, String url, long size, String notes, String minOs) {
+        Version(String version, String date, String url, long size, String notes, String minOs, String sha256) {
             this.version = version;
             this.date = date;
             this.url = url;
             this.size = size;
             this.notes = notes;
             this.minOs = minOs;
+            this.sha256 = sha256 != null && sha256.matches("(?i)[0-9a-f]{64}") ? sha256.toLowerCase(Locale.ROOT) : "";
         }
     }
 
@@ -146,8 +147,11 @@ final class AppSources {
 
     // ---- what was sent to iOS from here ----
 
-    /** The version of an app last handed to iOS's installer from the library, or null. */
-    static String installedVersion(Context c, String bundleId) {
+    /**
+     * The version of an app last handed to iOS's installer from the library, or null. The
+     * library prefers what the installer reported (LibraryStatus); this is what was sent.
+     */
+    static String sentVersion(Context c, String bundleId) {
         return prefs(c).getString(INSTALLED + bundleId, null);
     }
 
@@ -235,12 +239,14 @@ final class AppSources {
                 if (v == null || v.optString("downloadURL").isEmpty()) continue;
                 versions.add(new Version(v.optString("version", "?"), v.optString("date", ""),
                         v.optString("downloadURL"), v.optLong("size", -1),
-                        v.optString("localizedDescription", ""), v.optString("minOSVersion", "")));
+                        v.optString("localizedDescription", ""), v.optString("minOSVersion", ""),
+                        v.optString("sha256", "")));
             }
             if (versions.isEmpty() && !a.optString("downloadURL").isEmpty()) {
                 versions.add(new Version(a.optString("version", "?"), a.optString("versionDate", ""),
                         a.optString("downloadURL"), a.optLong("size", -1),
-                        a.optString("versionDescription", ""), a.optString("minOSVersion", "")));
+                        a.optString("versionDescription", ""), a.optString("minOSVersion", ""),
+                        a.optString("sha256", "")));
             }
             if (versions.isEmpty()) continue;
             String bundle = a.optString("bundleIdentifier", a.optString("name"));
