@@ -25,6 +25,13 @@ public final class MainActivity extends Activity {
 
     private PanelLink link;
     private AudioLink sound;
+    /** iOS's sound left playing while Orchard is away (KeepIosService); stopped when a screen comes back. */
+    private static AudioLink keptSound;
+
+    static synchronized void stopKeptSound() {
+        if (keptSound != null) keptSound.stop();
+        keptSound = null;
+    }
     private CameraLink camera;
     private HapticLink haptics;         // iOS's haptics, for this device's motor
     private VolumeLink volume;          // iOS's volume, for the phone's media volume
@@ -436,8 +443,10 @@ public final class MainActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
+        if (Device.current(this) == Device.PHONE) KeepIosService.start(this);  // Orchard: keep iOS running in the background, if on
         final android.content.Context app = getApplicationContext();
         final PanelLink startLink = link;
+        stopKeptSound();  // the one left playing while away: this screen's own takes over
         final AudioLink startSound = new AudioLink();
         sound = startSound;
         new Thread(() -> {  // (it looks for a running system over the network first)
@@ -576,7 +585,9 @@ public final class MainActivity extends Activity {
         audio.unregisterAudioDeviceCallback(deviceCallback);
         unregisterReceiver(ringerMode);
         if (volume != null) volume.stop();
-        if (sound != null) sound.stop();
+        // Orchard: with iOS kept running, its sound goes on while the screen is away.
+        if (sound != null && KeepIosService.enabled(this) && Device.current(this) == Device.PHONE) keptSound = sound;
+        else if (sound != null) sound.stop();
         link.stop();
         if (homeReady != null) homeReady.stop();
         link = new PanelLink(panel, this);

@@ -171,6 +171,8 @@ public final class SettingsActivity extends Activity {
         if (current.ios()) {
             row(g, getString(R.string.library_title), getString(R.string.library_open_detail),
                     v -> startActivity(new android.content.Intent(this, AppLibraryActivity.class)));
+            row(g, getString(R.string.files_title), getString(R.string.files_open_detail),
+                    v -> startActivity(new android.content.Intent(this, IosFilesActivity.class)));
             row(g, getString(R.string.ipa_pick), getString(R.string.ipa_pick_detail, current.system),
                     v -> InstallActivity.pick(this));
             row(g, getString(R.string.ipa_history), getString(R.string.ipa_history_detail),

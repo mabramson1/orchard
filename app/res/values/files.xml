@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- iOS Files (IosFilesActivity, SendToIosActivity, IosFiles). -->
+<resources>
+    <string name="files_title">iOS Files</string>
+    <string name="files_open_detail">Move files between Android and iOS</string>
+    <string name="files_on_my_phone">On My iPhone</string>
+    <string name="files_on_my_phone_detail">The Files app\'s own folder</string>
+    <string name="files_photos">Photos and screenshots</string>
+    <string name="files_photos_detail">iOS\'s camera roll (DCIM)</string>
+    <string name="files_photos_none">None yet</string>
+    <string name="files_note">Share anything to \"Send to iOS\" from any Android app and it lands in On My iPhone › From Android. If a new file does not show in iOS\'s Files app right away, pull down to refresh or leave the folder and come back.</string>
+    <string name="files_empty">Empty</string>
+    <string name="files_add">Add files from Android</string>
+    <string name="files_add_note">Tap + to copy files from Android into this folder.</string>
+    <string name="files_share">Share</string>
+    <string name="files_save">Save to Downloads</string>
+    <string name="files_saving">Saving %1$s…</string>
+    <string name="files_saved">Saved to Downloads › iOS: %1$s</string>
+    <string name="files_save_failed">Could not save: %1$s</string>
+    <string name="send_target">Send to iOS</string>
+    <string name="send_title">Send to iOS</string>
+    <string name="send_no_files_app">Open the Files app in iOS once first: iOS makes its On My iPhone folder then.</string>
+    <string name="send_copying">Copying %1$d to iOS…</string>
+    <plurals name="send_done">
+        <item quantity="one">%1$d file is in iOS: Files › On My iPhone › From Android.</item>
+        <item quantity="other">%1$d files are in iOS: Files › On My iPhone › From Android.</item>
+    </plurals>
+    <string name="send_some_failed">%1$d could not be copied: %2$s</string>
+    <string name="send_open_ios">Open iOS</string>
+</resources>

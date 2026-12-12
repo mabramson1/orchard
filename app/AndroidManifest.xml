@@ -71,6 +71,10 @@
             android:theme="@style/Theme.Idroid"
             android:taskAffinity="io.github.mabramson1.orchard.settings"
             android:screenOrientation="portrait" />
+        <!-- Keeps iOS running in the background, when on (KeepIosService). -->
+        <service
+            android:name=".KeepIosService"
+            android:exported="false" />
         <!-- The App Library's daily look for updates (LibraryUpdateJob). -->
         <service
             android:name=".LibraryUpdateJob"
@@ -94,6 +98,36 @@
             android:name=".DownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
+        <!-- "Send to iOS" in the share sheet: anything shared goes into iOS's Files app,
+             On My iPhone > From Android (SendToIosActivity, IosFiles). -->
+        <activity
+            android:name=".SendToIosActivity"
+            android:exported="true"
+            android:label="@string/send_target"
+            android:icon="@mipmap/ic_launcher"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:taskAffinity=""
+            android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+        <!-- iOS's files from Android: browse, share, save, add (IosFilesActivity). -->
+        <activity
+            android:name=".IosFilesActivity"
+            android:exported="false"
+            android:label="@string/files_title"
+            android:theme="@style/Theme.Idroid"
+            android:taskAffinity="io.github.mabramson1.orchard.settings"
+            android:screenOrientation="portrait" />
+        <provider
+            android:name=".IosFileProvider"
+            android:authorities="io.github.mabramson1.orchard.iosfiles"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <!-- IPA files shared to Orchard or opened with it: installed in iOS (Installer).
              File managers give IPA files whatever type they like; these are the ones seen,
              and the activity looks at the name (Installer at the contents). -->

@@ -38,4 +38,10 @@
     <string name="about_upstream">Built on iDroid %1$s</string>
     <string name="about_upstream_detail">github.com/tiann/iDroid</string>
     <string name="about_upstream_newer">iDroid %1$s is out: ask for Orchard to be rebuilt on it</string>
+    <string name="keep_item">Keep iOS running in the background</string>
+    <string name="keep_detail">Otherwise Android freezes iOS when you switch apps and may stop it, and coming back means starting iOS again. Shows a notification while iOS runs; uses more battery.</string>
+    <string name="keep_channel">iOS running</string>
+    <string name="keep_title">iOS is running</string>
+    <string name="keep_body">Tap to open. Kept running in the background.</string>
+    <string name="keep_stop">Shut down iOS</string>
 </resources>

@@ -21,6 +21,14 @@ servers again (about 11 GB), the same way iDroid does.
   iOS. When a source lists a SHA-256 for a version, the download is checked against it, and a file
   that fails is deleted. A daily background check posts one notification when apps you installed
   have new versions (it can be turned off in the library).
+- **Files between Android and iOS.** "Send to iOS" is in Android's share sheet: anything
+  shared lands in iOS's Files app under On My iPhone › From Android. **iOS Files** (Settings, or
+  long-press the icon) browses On My iPhone and iOS's photos and screenshots from Android. Any
+  file can be shared to an Android app or saved to Downloads › iOS, and + copies files in.
+  Everything stays within those two folders (IosFiles, IosFileProvider).
+- **Keep iOS running** (Speed, opt-in). A foreground service with a notification, so Android
+  neither freezes nor kills iOS when you switch apps. Coming back is instant, and iOS's sound
+  keeps playing while you're away. "Shut down iOS" in the notification powers it off.
 - **From inside iOS.** The quick-actions panel has App Library and Speed buttons.
 - **Speed** (Settings → Speed). Shows whether iOS is drawing on the GPU or the CPU, which
   driver it uses, frames per second, heat and battery saver. Settings: drawing quality (2× or
