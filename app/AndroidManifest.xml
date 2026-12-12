@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="dev.idroid.panel">
+    package="io.github.mabramson1.orchard">
     <!-- No versionCode or versionName here: scripts/build-apk.sh takes them from git. -->
 
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33" />
@@ -20,7 +20,7 @@
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <application
-        android:label="iDroid"
+        android:label="Orchard"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"
         android:extractNativeLibs="true"
@@ -47,24 +47,49 @@
             android:exported="false"
             android:label="@string/settings_title"
             android:theme="@style/Theme.Idroid"
-            android:taskAffinity="dev.idroid.panel.settings"
+            android:taskAffinity="io.github.mabramson1.orchard.settings"
             android:screenOrientation="portrait" />
         <activity
             android:name=".SetupActivity"
             android:exported="false"
             android:theme="@style/Theme.Idroid"
             android:screenOrientation="portrait" />
+        <!-- The App Library (AppLibraryActivity): apps for iOS from AltStore-format sources. -->
+        <activity
+            android:name=".AppLibraryActivity"
+            android:exported="false"
+            android:label="@string/library_title"
+            android:theme="@style/Theme.Idroid"
+            android:taskAffinity="io.github.mabramson1.orchard.settings"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:screenOrientation="portrait" />
+        <!-- Speed (SpeedActivity): how iOS draws, and the settings that make it faster. -->
+        <activity
+            android:name=".SpeedActivity"
+            android:exported="false"
+            android:label="@string/speed_title"
+            android:theme="@style/Theme.Idroid"
+            android:taskAffinity="io.github.mabramson1.orchard.settings"
+            android:screenOrientation="portrait" />
+        <!-- The App Library's downloads finishing while it is closed (LibraryDownloads.Done). -->
+        <receiver
+            android:name=".LibraryDownloads$Done"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.DOWNLOAD_COMPLETE" />
+            </intent-filter>
+        </receiver>
         <!-- The logs' archives, to the app they are shared with (LogShare). -->
         <provider
             android:name=".LogProvider"
-            android:authorities="dev.idroid.panel.logs"
+            android:authorities="io.github.mabramson1.orchard.logs"
             android:exported="false"
             android:grantUriPermissions="true" />
         <service
             android:name=".DownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
-        <!-- IPA files shared to iDroid or opened with it: installed in iOS (Installer).
+        <!-- IPA files shared to Orchard or opened with it: installed in iOS (Installer).
              File managers give IPA files whatever type they like; these are the ones seen,
              and the activity looks at the name (Installer at the contents). -->
         <activity

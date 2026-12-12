@@ -1,0 +1,105 @@
+# Builds Orchard's APK on a plain Linux runner (scripts/build-orchard-apk.sh): the Android app
+# from this fork's source, the native parts from the upstream iDroid release named in
+# orchard/UPSTREAM_TAG (checked against orchard/UPSTREAM_SHA256).
+#
+# Every push to the orchard branch keeps the APK as the run's artifact. A tag v* also puts
+# it on that tag's release, marked latest, which the app's update check offers
+# (UpdateCheck.java, REPO).
+#
+# Signing: the repository secret ORCHARD_KEYSTORE (base64 of a PKCS12 keystore) with
+# ORCHARD_KS_PASS signs with one key, so each build installs over the last. Without it a
+# key made for the run signs it (fine to try, but it will not install over another build);
+# a tag will not be released that way.
+name: Orchard APK
+
+on:
+  push:
+    branches: [orchard]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # tags and history: the version (scripts/build-orchard-apk.sh)
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK parts
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses >/dev/null || true
+          "$SDKM" --install "platforms;android-36" "build-tools;36.1.0" "ndk;29.0.14206865" >/dev/null
+          echo "ANDROID_NDK=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
+
+      - name: Upstream release APK
+        run: |
+          TAG=$(cat orchard/UPSTREAM_TAG)
+          curl -fsSL -o "$RUNNER_TEMP/upstream.apk" \
+            "https://github.com/tiann/iDroid/releases/download/$TAG/iDroid-$TAG.apk"
+          echo "$(cat orchard/UPSTREAM_SHA256)  $RUNNER_TEMP/upstream.apk" | sha256sum -c -
+          echo "UPSTREAM_APK=$RUNNER_TEMP/upstream.apk" >> "$GITHUB_ENV"
+
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.ORCHARD_KEYSTORE }}
+          KS_PASS: ${{ secrets.ORCHARD_KS_PASS }}
+        run: |
+          mkdir -p build
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 --decode > build/orchard.keystore
+            echo "KS_PASS=$KS_PASS" >> "$GITHUB_ENV"
+            echo "KEY_PASS=$KS_PASS" >> "$GITHUB_ENV"
+          elif [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "::error::a release needs the fork's key (secret ORCHARD_KEYSTORE)"; exit 1
+          else
+            echo "::warning::no ORCHARD_KEYSTORE secret: signed with a key made for this run"
+          fi
+
+      - name: APK
+        run: |
+          scripts/build-orchard-apk.sh
+          NAME=Orchard-${GITHUB_REF_NAME//\//-}
+          [[ "$GITHUB_REF" == refs/tags/* ]] || NAME=Orchard-$(git rev-parse --short HEAD)
+          mkdir -p out && cp build/apk/orchard.apk "out/$NAME.apk"
+          (cd out && sha256sum "$NAME.apk" | tee "$NAME.apk.sha256")
+          echo "NAME=$NAME" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NAME }}
+          path: out/
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG=$GITHUB_REF_NAME
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/*.apk out/*.sha256 --clobber
+          else
+            gh release create "$TAG" out/*.apk out/*.sha256 --title "Orchard ${TAG#v}" --latest --generate-notes --verify-tag
+          fi

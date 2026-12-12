@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The App Library (AppLibraryActivity, AppSources, LibraryDownloads). -->
+<resources>
+    <string name="library_title">App Library</string>
+    <string name="library_open_detail">Browse and install apps for iOS from app sources</string>
+    <string name="library_refresh">Refresh</string>
+    <string name="library_search">Search apps</string>
+    <string name="library_downloads">Downloading</string>
+    <string name="library_updates">Updates (%1$d)</string>
+    <string name="library_update_detail">%1$s → %2$s</string>
+    <string name="library_update_all">Update all</string>
+    <string name="library_apps">Apps</string>
+    <string name="library_sent">sent %1$s</string>
+    <string name="library_loading">Loading sources…</string>
+    <string name="library_empty">No apps yet. Add a source below.</string>
+    <string name="library_no_match">No app matches.</string>
+    <string name="library_more">More ways to install</string>
+    <string name="library_from_url">Install from a link</string>
+    <string name="library_from_url_detail">Paste a direct link to an .ipa file</string>
+    <string name="library_url_hint">https://…/App.ipa</string>
+    <string name="library_bad_url">That is not a web address.</string>
+    <string name="library_pick_detail">An .ipa file on this phone</string>
+    <string name="library_clear">Delete downloaded IPA files</string>
+    <string name="library_sources">Sources</string>
+    <string name="library_source_apps">%1$d apps · %2$s</string>
+    <string name="library_source_error">Could not refresh: %1$s</string>
+    <string name="library_add_source">Add a source</string>
+    <string name="library_add_source_detail">An AltStore-format source URL</string>
+    <string name="library_add_source_warning">Only add sources you trust: apps from them run in iOS with the same access as any other app there.</string>
+    <string name="library_remove_source">Remove source</string>
+    <string name="library_note">Apps must be unencrypted IPAs, such as the ones developers publish in these sources. Apps bought or downloaded from Apple\'s App Store are encrypted and do not run here.</string>
+    <string name="library_status_done">Downloaded</string>
+    <string name="library_status_failed">Download failed</string>
+    <string name="library_status_paused">Paused at %1$s (waiting for the network)</string>
+    <string name="library_status_pending">Waiting to start</string>
+    <string name="library_status_running">%1$s of %2$s · %3$d%%</string>
+    <string name="library_cancel_download">Cancel download</string>
+    <string name="library_keep">Keep</string>
+    <string name="library_installing">Installing %1$s in iOS…</string>
+    <string name="library_download_started">Downloading %1$s…</string>
+    <string name="library_downloading_for_ios">For iOS in Orchard</string>
+    <string name="library_ready_title">%1$s is downloaded</string>
+    <string name="library_ready_body">Tap to install it in iOS</string>
+    <string name="library_detail_version">Version %1$s</string>
+    <string name="library_detail_min_os">Needs iOS %1$s or later</string>
+    <string name="library_detail_source">From %1$s</string>
+    <string name="library_install">Install</string>
+    <string name="library_update">Update</string>
+    <string name="library_reinstall">Reinstall</string>
+    <string name="library_other_versions">Other versions</string>
+</resources>

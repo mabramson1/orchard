@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Speed (SpeedActivity, SpeedProfile). -->
+<resources>
+    <string name="speed_title">Speed</string>
+    <string name="speed_open_detail">How iOS is drawing, and settings that make it faster</string>
+    <string name="speed_phone">This phone</string>
+    <string name="speed_s24u_profile">Galaxy S24 Ultra profile: iOS draws at 2× by default (4/9 of the pixels of 3×), at the screen\'s own rate. Change either below.</string>
+    <string name="speed_now">Right now</string>
+    <string name="speed_now_label">iOS</string>
+    <string name="speed_not_running">Not running</string>
+    <string name="speed_gpu">Drawing on the GPU · %1$s</string>
+    <string name="speed_cpu">Drawing on the CPU: slow. The GPU check failed; share the logs.</string>
+    <string name="speed_driver_system">the phone\'s driver</string>
+    <string name="speed_fps_now">%1$d frames a second</string>
+    <string name="speed_boot">Home Screen %1$.1f s after start</string>
+    <string name="speed_heat">Heat: %1$s</string>
+    <string name="speed_saver">Battery saver is on: 60 Hz and slower processor</string>
+    <string name="speed_settings">Settings</string>
+    <string name="speed_quality">Drawing quality</string>
+    <string name="speed_quality_2x">2× · faster</string>
+    <string name="speed_quality_3x">3× · sharper</string>
+    <string name="speed_fps">Frame rate</string>
+    <string name="speed_fps_auto">Screen\'s own (%1$d Hz)</string>
+    <string name="speed_fps_hz">%1$d Hz</string>
+    <string name="speed_turnip">Try Mesa Turnip driver</string>
+    <string name="speed_turnip_detail">Experimental on this GPU. If it does not start, the phone\'s driver is used.</string>
+    <string name="speed_apply">Restart iOS now</string>
+    <string name="speed_apply_detail">Applies these settings</string>
+    <string name="speed_apply_later">They apply when iOS next starts.</string>
+    <string name="speed_restarting">Restarting iOS…</string>
+    <string name="speed_settings_note">Settings take effect when iOS starts. If 120 Hz stutters, 60 Hz is often smoother.</string>
+    <string name="speed_tips">Tips</string>
+    <string name="speed_tips_samsung">• Display › Screen resolution: keep FHD+. QHD+ makes the phone compose 78%% more pixels.\n• Device care › Performance profile, if your phone has it: Standard, not Light.\n• Apps › Orchard › Battery: Unrestricted, so iOS is not slowed when you switch away.\n• Power saving slows the processor and caps the screen at 60 Hz.\n• A hot phone slows itself down (see Heat above).\n• The first time a screen or app opens it can stutter while its graphics are prepared; the next time is faster.</string>
+    <string name="speed_tips_general">• Battery saver slows the processor and caps the screen at 60 Hz.\n• Let the app run in the background without battery restrictions.\n• A hot phone slows itself down (see Heat above).\n• The first time a screen or app opens it can stutter while its graphics are prepared; the next time is faster.</string>
+    <string name="speed_logs_detail">In Settings: send these if iOS is still slow</string>
+</resources>
