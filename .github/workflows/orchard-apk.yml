@@ -6,10 +6,10 @@
 # it on that tag's release, marked latest, which the app's update check offers
 # (UpdateCheck.java, REPO).
 #
-# Signing: the repository secret ORCHARD_KEYSTORE (base64 of a PKCS12 keystore) with
-# ORCHARD_KS_PASS signs with one key, so each build installs over the last. Without it a
-# key made for the run signs it (fine to try, but it will not install over another build);
-# a tag will not be released that way.
+# Signing: the repository secrets ORCHARD_KEYSTORE (base64 of a PKCS12 keystore) and
+# ORCHARD_KS_PASS (its password) sign every build with one key, so each installs over the
+# last. Without them a key made for the run signs it (fine to try, but it will not install
+# over another build); a tag will not be released that way.
 name: Orchard APK
 
 on:
@@ -56,14 +56,15 @@ jobs:
           KS_PASS: ${{ secrets.ORCHARD_KS_PASS }}
         run: |
           mkdir -p build
-          if [ -n "$KS_B64" ]; then
-            echo "$KS_B64" | base64 --decode > build/orchard.keystore
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ]; then
+            echo "$KS_B64" | base64 --decode > "$RUNNER_TEMP/orchard.p12"
+            echo "KEYSTORE=$RUNNER_TEMP/orchard.p12" >> "$GITHUB_ENV"
             echo "KS_PASS=$KS_PASS" >> "$GITHUB_ENV"
             echo "KEY_PASS=$KS_PASS" >> "$GITHUB_ENV"
           elif [[ "$GITHUB_REF" == refs/tags/* ]]; then
-            echo "::error::a release needs the fork's key (secret ORCHARD_KEYSTORE)"; exit 1
+            echo "::error::a release needs the fork's key (secrets ORCHARD_KEYSTORE and ORCHARD_KS_PASS)"; exit 1
           else
-            echo "::warning::no ORCHARD_KEYSTORE secret: signed with a key made for this run"
+            echo "::warning::no ORCHARD_KEYSTORE / ORCHARD_KS_PASS secrets: signed with a key made for this run"
           fi
 
       - name: APK

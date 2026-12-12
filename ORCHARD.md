@@ -39,8 +39,8 @@ as the APK it takes them from.
 ANDROID_HOME=… ANDROID_NDK=… UPSTREAM_APK=iDroid-v0.6.apk scripts/build-orchard-apk.sh
 ```
 
-Releases: push a tag `v0.6.N`. The workflow signs with the `ORCHARD_KEYSTORE` (base64
-PKCS12) and `ORCHARD_KS_PASS` repository secrets, so each release installs over the last.
+Releases: push a tag `v0.6.N`. The workflow signs with the `ORCHARD_KEYSTORE` (base64 of a
+PKCS12 keystore) and `ORCHARD_KS_PASS` repository secrets, so each release installs over the last.
 
 ## Following upstream
 
