@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package io.github.mabramson1.orchard;
 
-import dev.idroid.panel.AlarmPair.Change;
-import dev.idroid.panel.AlarmPair.Row;
+import io.github.mabramson1.orchard.AlarmPair.Change;
+import io.github.mabramson1.orchard.AlarmPair.Row;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;

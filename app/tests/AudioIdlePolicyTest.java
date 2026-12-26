@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-package dev.idroid.panel;
+package io.github.mabramson1.orchard;
 
 /** Standalone unit test for {@link AudioIdlePolicy}. Run directly with {@code javac} and {@code java}. */
 public final class AudioIdlePolicyTest {

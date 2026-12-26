@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-package dev.idroid.panel;
+package io.github.mabramson1.orchard;
 
 public final class PhantomGuideTest {
     private static void check(PhantomGuide guide, boolean steps, boolean showStep1, boolean showStep2,

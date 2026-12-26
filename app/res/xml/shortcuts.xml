@@ -9,7 +9,18 @@
         android:shortcutLongLabel="@string/settings_title">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="dev.idroid.panel"
-            android:targetClass="dev.idroid.panel.SettingsActivity" />
+            android:targetPackage="io.github.mabramson1.orchard"
+            android:targetClass="io.github.mabramson1.orchard.SettingsActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="library"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_settings"
+        android:shortcutShortLabel="@string/library_title"
+        android:shortcutLongLabel="@string/library_title">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.github.mabramson1.orchard"
+            android:targetClass="io.github.mabramson1.orchard.AppLibraryActivity" />
     </shortcut>
 </shortcuts>

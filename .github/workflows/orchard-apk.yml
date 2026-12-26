@@ -1,0 +1,106 @@
+# Builds Orchard's APK on a plain Linux runner (scripts/build-orchard-apk.sh): the Android app
+# from this fork's source, the native parts from the upstream iDroid build named in
+# orchard/UPSTREAM (its tag, its commit and its SHA-256, checked by the build script).
+#
+# Every push to the orchard branch keeps the APK as the run's artifact. A tag v* also puts
+# it on that tag's release, marked latest, which the app's update check offers
+# (UpdateCheck.java, REPO).
+#
+# Signing: the repository secrets ORCHARD_KEYSTORE (base64 of a PKCS12 keystore) and
+# ORCHARD_KS_PASS (its password) sign every build with one key, so each installs over the
+# last. Without them a key made for the run signs it (fine to try, but it will not install
+# over another build); a tag will not be released that way.
+name: Orchard APK
+
+on:
+  push:
+    branches: [orchard, orchard-beta]
+    tags: ['orchard-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # tags and history: the version (scripts/build-orchard-apk.sh)
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK parts
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses >/dev/null || true
+          "$SDKM" --install "platforms;android-37.0" "build-tools;36.1.0" "ndk;29.0.14206865" >/dev/null
+          echo "ANDROID_NDK=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
+
+      - name: Upstream APK
+        run: |
+          TAG=$(sed -n 1p orchard/UPSTREAM)
+          curl -fsSL -o "$RUNNER_TEMP/upstream.apk" \
+            "https://github.com/tiann/iDroid/releases/download/$TAG/iDroid-$TAG.apk"
+          echo "$(sed -n 3p orchard/UPSTREAM)  $RUNNER_TEMP/upstream.apk" | sha256sum -c -
+          echo "UPSTREAM_APK=$RUNNER_TEMP/upstream.apk" >> "$GITHUB_ENV"
+
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.ORCHARD_KEYSTORE }}
+          KS_PASS: ${{ secrets.ORCHARD_KS_PASS }}
+        run: |
+          mkdir -p build
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ]; then
+            echo "$KS_B64" | base64 --decode > "$RUNNER_TEMP/orchard.p12"
+            echo "KEYSTORE=$RUNNER_TEMP/orchard.p12" >> "$GITHUB_ENV"
+            echo "KS_PASS=$KS_PASS" >> "$GITHUB_ENV"
+            echo "KEY_PASS=$KS_PASS" >> "$GITHUB_ENV"
+          elif [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "::error::a release needs the fork's key (secrets ORCHARD_KEYSTORE and ORCHARD_KS_PASS)"; exit 1
+          else
+            echo "::warning::no ORCHARD_KEYSTORE / ORCHARD_KS_PASS secrets: signed with a key made for this run"
+          fi
+
+      - name: APK
+        run: |
+          scripts/build-orchard-apk.sh
+          NAME=Orchard-${GITHUB_REF_NAME//\//-}
+          [[ "$GITHUB_REF" == refs/tags/* ]] || NAME=Orchard-$(git rev-parse --short HEAD)
+          mkdir -p out && cp build/apk/orchard.apk "out/$NAME.apk"
+          (cd out && sha256sum "$NAME.apk" | tee "$NAME.apk.sha256")
+          echo "NAME=$NAME" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NAME }}
+          path: out/
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/orchard-')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG=$GITHUB_REF_NAME
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/*.apk out/*.sha256 --clobber
+          else
+            gh release create "$TAG" out/*.apk out/*.sha256 --title "Orchard ${TAG#v}" --latest --generate-notes --verify-tag
+          fi

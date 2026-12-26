@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package io.github.mabramson1.orchard;
 
-import dev.idroid.panel.CountdownPair.Reading;
-import static dev.idroid.panel.CountdownPair.*;
+import io.github.mabramson1.orchard.CountdownPair.Reading;
+import static io.github.mabramson1.orchard.CountdownPair.*;
 
 public class CountdownPairTest {
     private static final Reading EMPTY_ROW = new Reading(EMPTY, 0, 0, 0, 0);

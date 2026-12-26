@@ -13,7 +13,7 @@
     <string name="net_consent">Rede do convidado ainda não testada. Executar um teste em %1$s? Ele verificará a interface, resolverá example.com e enviará uma solicitação HTTPS HEAD para https://example.com/ sem cookies, credenciais ou arquivos. O site pode ver seu endereço IP público.</string>
     <string name="net_run">Executar teste</string>
     <string name="net_not_running">Convidado não testado. Inicie o sistema selecionado e tente novamente.</string>
-    <string name="net_unavailable">Nenhum resultado do convidado. Verifique se o convidado está executando a versão atual do assistente do iDroid.</string>
+    <string name="net_unavailable">Nenhum resultado do convidado. Verifique se o convidado está executando a versão atual do assistente do Orchard.</string>
     <string name="net_in_progress">Verificando %s…</string>
     <string name="net_busy">Um teste anterior ainda está em execução em %s. Tente novamente mais tarde.</string>
     <string name="net_previous">Teste anterior\n\n%s</string>

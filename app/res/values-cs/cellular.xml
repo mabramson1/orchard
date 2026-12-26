@@ -3,6 +3,6 @@
 <resources>
     <string name="cellular_status">Mobilní signál</string>
     <string name="cellular_status_detail">Zobrazuje signál, operátora a typ sítě tohoto telefonu ve stavovém řádku iOS. Pouze pro zobrazení. Po zapnutí se projeví při příštím spuštění iOS.</string>
-    <string name="cellular_status_denied">Povolte iDroidu oprávnění Telefon v nastavení Androidu, poté se vraťte sem a zapněte Mobilní signál.</string>
+    <string name="cellular_status_denied">Povolte Orchardu oprávnění Telefon v nastavení Androidu, poté se vraťte sem a zapněte Mobilní signál.</string>
     <string name="cellular_status_revoked">Zapnuto, chybí oprávnění. Klepnutím vypnete.</string>
 </resources>

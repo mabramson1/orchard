@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-package dev.idroid.panel;
+package io.github.mabramson1.orchard;
 
-import dev.idroid.panel.CameraSelection.Request;
+import io.github.mabramson1.orchard.CameraSelection.Request;
 
 public final class CameraSelectionTest {
     private static CameraSelection<String> scan(Request request, String... ids) {

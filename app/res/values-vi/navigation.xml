@@ -37,7 +37,7 @@
     <string name="companion_on">Màn hình đang bật</string>
     <string name="companion_open">Mở Apple Watch</string>
     <string name="companion_pip">Cửa sổ nổi</string>
-    <string name="companion_pip_failed">Chế độ hình trong hình không khả dụng. Hãy kiểm tra quyền của iDroid trong cài đặt Android.</string>
+    <string name="companion_pip_failed">Chế độ hình trong hình không khả dụng. Hãy kiểm tra quyền của Orchard trong cài đặt Android.</string>
     <string name="companion_received">Bảng điều khiển từ xa đã nhận lệnh bấm nút. %1$s.</string>
     <string name="companion_refresh">Làm mới</string>
     <string name="companion_remote">Điều khiển từ xa</string>

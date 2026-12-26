@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package io.github.mabramson1.orchard;
 
 import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-package dev.idroid.panel;
+package io.github.mabramson1.orchard;
 
 /** One bracketed group is one panel outbox entry. */
 public final class VolumeKeysTest extends VolumeKeys {

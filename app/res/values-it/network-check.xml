@@ -13,7 +13,7 @@
     <string name="net_consent">Rete dell’ospite non ancora testata. Eseguire un test in %1$s? Verificherà l’interfaccia, risolverà example.com e invierà una richiesta HTTPS HEAD a https://example.com/ senza cookie, credenziali o file. Il sito può vedere il tuo indirizzo IP pubblico.</string>
     <string name="net_run">Esegui test</string>
     <string name="net_not_running">Ospite non testato. Avvia il sistema selezionato e riprova.</string>
-    <string name="net_unavailable">Nessun risultato dall’ospite. Verifica che l’ospite esegua la versione attuale dell’assistente di iDroid.</string>
+    <string name="net_unavailable">Nessun risultato dall’ospite. Verifica che l’ospite esegua la versione attuale dell’assistente di Orchard.</string>
     <string name="net_in_progress">Controllo di %s…</string>
     <string name="net_busy">Un test precedente è ancora in corso in %s. Riprova più tardi.</string>
     <string name="net_previous">Test precedente\n\n%s</string>

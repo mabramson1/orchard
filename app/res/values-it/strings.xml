@@ -14,8 +14,8 @@
     <string name="back">Indietro</string>
     <string name="retry">Controlla di nuovo</string>
 
-    <string name="welcome_title">Benvenuto in iDroid</string>
-    <string name="welcome_body">iDroid esegue iOS, il sistema operativo dell’iPhone, dentro questa app.</string>
+    <string name="welcome_title">Benvenuto in Orchard</string>
+    <string name="welcome_body">Orchard esegue iOS, il sistema operativo dell’iPhone, dentro questa app.</string>
     <string name="welcome_note">Il firmware viene scaricato dai server di Apple e preparato una volta; puoi uscire dall’app nel frattempo. È software di Apple: scaricandolo accetti di usarlo secondo la licenza di Apple.</string>
     <string name="welcome_start">Inizia</string>
     <string name="welcome_choose">Scegli cosa eseguire. Gli altri possono essere aggiunti dopo, nelle Impostazioni.</string>
@@ -81,13 +81,13 @@
     <string name="phantom_adb_xiaomi">Sui telefoni Xiaomi, Redmi e POCO attiva prima <b>Debug USB (impostazioni di sicurezza)</b> nelle Opzioni sviluppatore: senza di esso l’ultimo comando viene rifiutato.</string>
     <string name="phantom_adb_note">L’app non può leggere il limite impostato da ADB. Un riavvio del dispositivo può annullarlo; se iOS si ferma dopo un riavvio, esegui di nuovo i comandi.</string>
     <string name="battery_item">Ottimizzazione della batteria</string>
-    <string name="battery_off">Disattivata per iDroid</string>
+    <string name="battery_off">Disattivata per Orchard</string>
     <string name="battery_on">Attiva: Android può fermare il download o iOS in background</string>
     <string name="battery_allow">Consenti l’esecuzione in background</string>
-    <string name="vendor_hint">Su alcuni telefoni (Xiaomi, Huawei, OPPO, vivo…) consenti inoltre a iDroid di avviarsi automaticamente ed eseguire in background nelle impostazioni delle app di sistema.</string>
+    <string name="vendor_hint">Su alcuni telefoni (Xiaomi, Huawei, OPPO, vivo…) consenti inoltre a Orchard di avviarsi automaticamente ed eseguire in background nelle impostazioni delle app di sistema.</string>
 
     <string name="firmware_title">Firmware di iOS</string>
-    <string name="firmware_body">%5$s %1$s (%2$s) per %3$s, dai server di Apple: %4$s da scaricare, solo le parti che iDroid usa.</string>
+    <string name="firmware_body">%5$s %1$s (%2$s) per %3$s, dai server di Apple: %4$s da scaricare, solo le parti che Orchard usa.</string>
     <string name="firmware_installed">Il firmware è installato.</string>
     <string name="firmware_metered">Questa è una connessione a consumo (dati mobili?). Il download è di %1$s.</string>
     <string name="firmware_download">Scarica</string>
@@ -130,8 +130,8 @@
 
 
     <string name="first_boot_title">Il primo avvio</string>
-    <string name="first_boot_body">Il primo avvio di iOS crea il registro delle app e la schermata Home. Ci vuole <b>circa un minuto</b>. Gli avvii successivi sono più rapidi.\n\n• Tieni iDroid aperto e lo schermo acceso. Non rimuoverlo dalle app recenti: potrebbe interrompere la configurazione.\n• Meglio in carica: sollecita molto il processore.\n• Il gesto Indietro di Android dal bordo sinistro è l’Indietro di iOS. I tasti del volume sono quelli dell’iPhone.</string>
-    <string name="first_boot_body_mac">Il primo avvio di macOS arriva a LoginWindow e crea la sessione desktop. Ci vuole <b>circa un minuto</b>. Gli avvii successivi sono più rapidi.\n\n• Accedi a LoginWindow con l’account <b>darwin</b> e la password iniziale <b>darwin</b>.\n• Il tocco funziona direttamente sullo schermo per impostazione predefinita. Trascina verso il basso (o tocca) la piccola linguetta del notch in alto al centro per aprire la barra Mac e passare dal vivo tra tocco nativo e modalità <b>Trackpad</b> (un dito muove il puntatore, tocca per fare clic, tieni premuto mezzo secondo e scorri per trascinare, due dita per il clic destro o lo scorrimento).\n• Apri la tastiera Android e i tasti modificatori Mac dalla barra superiore o dal pulsante fluttuante <b>⌨</b> in basso a destra (che può essere nascosto nelle Impostazioni).\n• Tieni iDroid aperto e lo schermo acceso. Meglio in carica: sollecita molto il processore.</string>
+    <string name="first_boot_body">Il primo avvio di iOS crea il registro delle app e la schermata Home. Ci vuole <b>circa un minuto</b>. Gli avvii successivi sono più rapidi.\n\n• Tieni Orchard aperto e lo schermo acceso. Non rimuoverlo dalle app recenti: potrebbe interrompere la configurazione.\n• Meglio in carica: sollecita molto il processore.\n• Il gesto Indietro di Android dal bordo sinistro è l’Indietro di iOS. I tasti del volume sono quelli dell’iPhone.</string>
+    <string name="first_boot_body_mac">Il primo avvio di macOS arriva a LoginWindow e crea la sessione desktop. Ci vuole <b>circa un minuto</b>. Gli avvii successivi sono più rapidi.\n\n• Accedi a LoginWindow con l’account <b>darwin</b> e la password iniziale <b>darwin</b>.\n• Il tocco funziona direttamente sullo schermo per impostazione predefinita. Trascina verso il basso (o tocca) la piccola linguetta del notch in alto al centro per aprire la barra Mac e passare dal vivo tra tocco nativo e modalità <b>Trackpad</b> (un dito muove il puntatore, tocca per fare clic, tieni premuto mezzo secondo e scorri per trascinare, due dita per il clic destro o lo scorrimento).\n• Apri la tastiera Android e i tasti modificatori Mac dalla barra superiore o dal pulsante fluttuante <b>⌨</b> in basso a destra (che può essere nascosto nelle Impostazioni).\n• Tieni Orchard aperto e lo schermo acceso. Meglio in carica: sollecita molto il processore.</string>
     <string name="first_boot_start">Avvia iOS</string>
     <string name="first_boot_no_firmware">Il firmware non è ancora installato.</string>
 
@@ -141,7 +141,7 @@
 
     <string name="notification_channel">Download del firmware</string>
     <string name="notification_title">Scaricamento del firmware iOS</string>
-    <!-- Installing an IPA file shared to iDroid or opened with it (InstallActivity, Installer). -->
+    <!-- Installing an IPA file shared to Orchard or opened with it (InstallActivity, Installer). -->
     <string name="ipa_pick">Installa IPA</string>
     <string name="ipa_pick_detail">Scegli un file .ipa o .tipa locale da installare in %1$s</string>
     <string name="share_install">iDroid Assistant</string>
@@ -171,7 +171,7 @@
     <string name="ipa_not_ipa">Seleziona un file IPA o TIPA: %1$s</string>
     <string name="ipa_not_zip">%1$s non è un file IPA (non è un archivio ZIP).</string>
     <string name="ipa_no_payload">%1$s non contiene alcuna app (nessuna cartella Payload).</string>
-    <string name="ipa_no_ios">Configura prima iOS in iDroid.</string>
+    <string name="ipa_no_ios">Configura prima iOS in Orchard.</string>
     <string name="ipa_storage_full">Lo spazio si è esaurito durante l’estrazione dell’IPA. Libera spazio e riprova.</string>
     <string name="ipa_no_space">Spazio insufficiente: servono %1$s, %2$s liberi.</string>
     <string name="ipa_phone_only">Le app si installano su iPhone o iPad: passa prima a uno dei due nelle Impostazioni.</string>
@@ -201,7 +201,7 @@
     <string name="settings_language">Lingua</string>
     <string name="settings_language_app">Lingua dell’app</string>
     <string name="settings_language_system">Predefinita del sistema</string>
-    <string name="settings_language_note">L’interfaccia di iDroid usa questa lingua.</string>
+    <string name="settings_language_note">L’interfaccia di Orchard usa questa lingua.</string>
     <string name="settings_language_guest">Lingua del sistema ospite</string>
     <string name="settings_language_guest_system">Segui Android</string>
     <string name="settings_language_guest_note">Il sistema ospite usa questa lingua al prossimo avvio.</string>
@@ -233,14 +233,14 @@
     <string name="settings_status_room_off">L’immagine arriva fino al bordo superiore; il gesto della barra di stato Android può prendere lì gesti e tocchi</string>
     <string name="location_access">Autorizzazione posizione Android</string>
     <string name="location_allowed">Consentita. Ogni app ha bisogno anche dell’autorizzazione nell’ospite.</string>
-    <string name="location_denied">Spenta. Per usare la posizione in Mappe, apri Autorizzazioni → Posizione e consenti l’accesso durante l’uso di iDroid.</string>
+    <string name="location_denied">Spenta. Per usare la posizione in Mappe, apri Autorizzazioni → Posizione e consenti l’accesso durante l’uso di Orchard.</string>
     <string name="settings_audio_effects">Effetti audio del sistema</string>
     <string name="settings_audio_effects_on">Instrada l’audio dell’ospite nel mixer normale, così il dispositivo può applicare effetti del sistema (es. Dolby Atmos / audio spaziale, se supportato dal dispositivo e dalle cuffie), che possono migliorare la qualità del suono. Disattiva se noti problemi di sincronia della risposta tattile.</string>
     <string name="settings_audio_effects_off">Percorso a bassa latenza (predefinito), mantiene suoneria e vibrazione sincronizzate</string>
     <string name="settings_camera">Fotocamera dell’iPhone</string>
     <string name="settings_camera_detail">Disattiva per ridurre l’uso di memoria e GPU quando non ti serve la fotocamera. Ha effetto al prossimo avvio di iOS.</string>
-    <string name="bluetooth_permission_off">Per scoprire dispositivi Bluetooth in iOS, consenti Dispositivi nelle vicinanze nelle autorizzazioni app di Android per iDroid, poi riattiva il Bluetooth in iOS.</string>
-    <string name="camera_permission_off">Consenti l’accesso alla fotocamera nelle impostazioni app Android di iDroid.</string>
+    <string name="bluetooth_permission_off">Per scoprire dispositivi Bluetooth in iOS, consenti Dispositivi nelle vicinanze nelle autorizzazioni app di Android per Orchard, poi riattiva il Bluetooth in iOS.</string>
+    <string name="camera_permission_off">Consenti l’accesso alla fotocamera nelle impostazioni app Android di Orchard.</string>
     <string name="camera_wide">Preferisci ultra grandangolo</string>
     <string name="camera_wide_detail">Usa la vista più ampia alla prossima apertura della fotocamera posteriore dell’iPhone. Le etichette dello zoom in iOS restano le stesse.</string>
     <string name="settings_pip">Picture-in-picture</string>
@@ -273,9 +273,9 @@
     <string name="settings_delete_system_failed">Non è stato possibile eliminare tutto il sistema.</string>
     <string name="settings_delete_system_installing">Un’app è in fase di installazione. Riprova quando è terminata.</string>
     <string name="settings_shutdown_all">Spegni tutte le istanze</string>
-    <string name="settings_shutdown_all_detail">Ferma tutti i sistemi iDroid in esecuzione e chiudi l’app per liberare la memoria</string>
+    <string name="settings_shutdown_all_detail">Ferma tutti i sistemi Orchard in esecuzione e chiudi l’app per liberare la memoria</string>
     <string name="settings_shutdown_all_confirm">Spegnere tutte le istanze?</string>
-    <string name="settings_shutdown_all_confirm_detail">Tutti i sistemi iDroid in esecuzione si fermano e l’app si chiude. Le app e i dati installati restano.</string>
+    <string name="settings_shutdown_all_confirm_detail">Tutti i sistemi Orchard in esecuzione si fermano e l’app si chiude. Le app e i dati installati restano.</string>
     <string name="settings_shutdown_all_action">Spegni</string>
     <string name="settings_mac_touch">Input tocco di macOS</string>
     <string name="settings_mac_touchscreen">Touchscreen nativo</string>
@@ -320,13 +320,13 @@
     <string name="logs_collecting">Raccolta dei log…</string>
     <string name="logs_failed">Impossibile raccogliere i log: %1$s</string>
     <string name="settings_licenses">Licenze</string>
-    <string name="about_body">iDroid esegue il sistema di un iPhone, iOS, dentro un’app Android, direttamente sul processore di questo dispositivo.</string>
+    <string name="about_body">Orchard esegue il sistema di un iPhone, iOS, dentro un’app Android, direttamente sul processore di questo dispositivo.</string>
     <string name="about_site">Sito web</string>
     <string name="about_source">Codice sorgente</string>
     <string name="about_releases">Tutte le versioni</string>
-    <string name="about_firmware">Il firmware di iOS è software di Apple, scaricato dai server di Apple e usato secondo la licenza di Apple; iDroid non ne contiene nulla. iDroid non è affiliato ad Apple né a Google.</string>
+    <string name="about_firmware">Il firmware di iOS è software di Apple, scaricato dai server di Apple e usato secondo la licenza di Apple; Orchard non ne contiene nulla. Orchard non è affiliato ad Apple né a Google.</string>
     <string name="about_trademark">Il nome iDroid e la sua immagine sono del progetto: la licenza del codice non concede diritti su di essi (TRADEMARKS.md nel codice sorgente).</string>
-    <string name="licenses_body">iDroid è software libero: puoi ridistribuirlo e modificarlo sotto la GNU General Public License, versione 3 o (a tua scelta) qualsiasi versione successiva. Viene fornito senza garanzia.</string>
+    <string name="licenses_body">Orchard è software libero: puoi ridistribuirlo e modificarlo sotto la GNU General Public License, versione 3 o (a tua scelta) qualsiasi versione successiva. Viene fornito senza garanzia.</string>
     <string name="licenses_gpl">GNU General Public License</string>
     <string name="licenses_notices">Avvisi dei componenti</string>
     <string name="licenses_components">Parti di terzi</string>
@@ -334,7 +334,7 @@
     <string name="licenses_missing">Questa versione non ha %1$s.</string>
 
     <!-- New versions (UpdateCheck). -->
-    <string name="update_title">iDroid %1$s è disponibile (questa è %2$s)</string>
+    <string name="update_title">Orchard %1$s è disponibile (questa è %2$s)</string>
     <string name="update_title_beta">La versione beta %1$s è disponibile (questa è %2$s)</string>
     <string name="update_no_notes">Questa versione non ha note.</string>
     <string name="update_download">Scarica</string>
@@ -386,14 +386,14 @@
     <string name="settings_sileo_detail">Scarica e installa gli strumenti CLI di Procursus, dpkg/apt e Sileo in /var/jb</string>
     <string name="settings_sileo_confirm">Attivare Sileo?</string>
     <string name="settings_sileo_enable">Attiva</string>
-    <string name="settings_sileo_warning">Solo per uso didattico. Sileo è spento per impostazione predefinita. Sileo e il bootstrap di Procursus non fanno parte di iDroid: attivarli li scarica (circa 23 MB) dai loro progetti (github.com/Sileo e apt.procurs.us), sotto le rispettive licenze, e il prossimo avvio li installa. Riattivare usa l’ambiente esistente senza ripristinare i pacchetti rimossi. Installa solo pacchetti fidati. Possono eseguire script e modificare file dell’ospite.\n\nL’iniezione di tweak richiede il proprio interruttore di attivazione e un injector installato. Spegnere Sileo mantiene i pacchetti e le icone installati.</string>
+    <string name="settings_sileo_warning">Solo per uso didattico. Sileo è spento per impostazione predefinita. Sileo e il bootstrap di Procursus non fanno parte di Orchard: attivarli li scarica (circa 23 MB) dai loro progetti (github.com/Sileo e apt.procurs.us), sotto le rispettive licenze, e il prossimo avvio li installa. Riattivare usa l’ambiente esistente senza ripristinare i pacchetti rimossi. Installa solo pacchetti fidati. Possono eseguire script e modificare file dell’ospite.\n\nL’iniezione di tweak richiede il proprio interruttore di attivazione e un injector installato. Spegnere Sileo mantiene i pacchetti e le icone installati.</string>
     <string name="settings_sileo_downloading">Scaricamento di Sileo e del bootstrap di Procursus… %1$d%%</string>
     <string name="settings_sileo_download_failed">Impossibile scaricare Sileo e il bootstrap di Procursus. Sileo resta spento.\n\n%1$s</string>
     <string name="settings_tweaks">Attiva iniezione di tweak</string>
     <string name="settings_tweaks_detail">Carica i tweak installati in SpringBoard, nelle app dell’ospite e nei daemon di sistema che nominano al prossimo avvio</string>
     <string name="settings_tweaks_confirm">Attivare l’iniezione di tweak?</string>
     <string name="settings_tweaks_enable">Attiva iniezione</string>
-    <string name="settings_tweaks_warning">Spento per impostazione predefinita. Questa impostazione ha effetto al prossimo avvio e carica tweak solo se sono installati un injector compatibile e dei tweak. I tweak vengono eseguiti dentro SpringBoard, nelle app dell’ospite e nei daemon di sistema che nominano. Possono leggere o modificare dati dell’ospite, causare crash o impedire l’avvio del sistema ospite. Installa solo tweak fidati e compatibili con questa versione di iOS.\n\nDopo ripetuti crash di SpringBoard, iDroid prova ad avviarlo senza tweak e mostra un avviso di modalità provvisoria; questo potrebbe non recuperare ogni errore. Per recuperare, spegni questo interruttore e riavvia il sistema ospite, poi rimuovi il tweak problematico in Sileo. Spegnere l’interruttore non disinstalla i pacchetti né annulla le loro modifiche.</string>
+    <string name="settings_tweaks_warning">Spento per impostazione predefinita. Questa impostazione ha effetto al prossimo avvio e carica tweak solo se sono installati un injector compatibile e dei tweak. I tweak vengono eseguiti dentro SpringBoard, nelle app dell’ospite e nei daemon di sistema che nominano. Possono leggere o modificare dati dell’ospite, causare crash o impedire l’avvio del sistema ospite. Installa solo tweak fidati e compatibili con questa versione di iOS.\n\nDopo ripetuti crash di SpringBoard, Orchard prova ad avviarlo senza tweak e mostra un avviso di modalità provvisoria; questo potrebbe non recuperare ogni errore. Per recuperare, spegni questo interruttore e riavvia il sistema ospite, poi rimuovi il tweak problematico in Sileo. Spegnere l’interruttore non disinstalla i pacchetti né annulla le loro modifiche.</string>
     <string name="safemode_channel">Avvisi della modalità provvisoria</string>
     <string name="safemode_title">Avviato in modalità provvisoria</string>
     <string name="safemode_body_culprit">SpringBoard è andato in crash ripetutamente con i tweak attivi, quindi i tweak sono stati disattivati temporaneamente.\n\nTweak sospetto: %1$s\n\nApri Sileo per rimuovere questo tweak.</string>
@@ -432,7 +432,7 @@
     <string name="settings_pin_screen_on">Richiede il blocco dell’app all’apertura, bloccando gli scorrimenti per Home, Recenti e tendina delle notifiche di Android</string>
     <string name="settings_pin_screen_off">I gesti di sistema di Android restano attivi sui bordi superiore e inferiore</string>
     <string name="settings_background_audio">Riproduci in background</string>
-    <string name="settings_background_audio_detail">iOS continua a riprodurre dopo che esci da iDroid o blocchi lo schermo, con controlli nella notifica e sull’auricolare.</string>
+    <string name="settings_background_audio_detail">iOS continua a riprodurre dopo che esci da Orchard o blocchi lo schermo, con controlli nella notifica e sull’auricolare.</string>
     <string name="media_play">Riproduci</string>
     <string name="media_pause">Pausa</string>
     <string name="media_next">Successivo</string>

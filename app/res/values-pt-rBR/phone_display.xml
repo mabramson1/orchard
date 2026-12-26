@@ -14,7 +14,7 @@
     <string name="phone_points_auto_min">Automático · %1$d pt (%2$s em %3$d×, menor largura)</string>
     <string name="phone_points_auto_fallback">Automático · %1$d pt (%2$s em %3$d×)</string>
     <string name="phone_points_auto_cpu">Automático · %1$d pt (%2$s em 2× CPU)</string>
-    <string name="phone_next_boot">Salvo. Force a parada do iDroid nas configurações de apps do Android e abra-o novamente para aplicar. O padrão é 390 pt em 3×.</string>
+    <string name="phone_next_boot">Salvo. Force a parada do Orchard nas configurações de apps do Android e abra-o novamente para aplicar. O padrão é 390 pt em 3×.</string>
     <string name="phone_quality_auto">Automático · 2× com o Economizador de bateria do Android na inicialização, senão 3×</string>
     <string name="settings_dynamic_island">Dynamic Island</string>
     <string name="settings_dynamic_island_off">Desligado</string>
@@ -25,5 +25,5 @@
     <string name="phone_immersive_detail">Dá ao layout do iPhone mais espaço vertical em telefones mais altos que 21:9, até 22,5:9, para que a imagem mantenha a proporção e preencha a tela em vez de deixar barras pretas. A predefinição de tamanho da interface do iPhone 14 permanece 390 × 844 pt, então essa escolha ainda pode deixar barras. Aplica-se na próxima inicialização do iPhone. A exibição pixel a pixel ainda centraliza a imagem em 1:1 e pode deixar barras pretas.</string>
     <string name="phone_points_iphone14">iPhone 14 · 390 × 844 pt para apps com sobreposição do teclado</string>
     <string name="settings_lock_screen">Tela de Bloqueio</string>
-    <string name="settings_lock_screen_detail">Bloqueia o iOS quando você sai do iDroid ou a tela do Android desliga, e acorda na própria Tela de Bloqueio quando você retorna. Deslize para cima para desbloquear. Não há senha no convidado, portanto isso não é proteção; o bloqueio do Android é. Reinicie o iOS após ativar ou desativar.</string>
+    <string name="settings_lock_screen_detail">Bloqueia o iOS quando você sai do Orchard ou a tela do Android desliga, e acorda na própria Tela de Bloqueio quando você retorna. Deslize para cima para desbloquear. Não há senha no convidado, portanto isso não é proteção; o bloqueio do Android é. Reinicie o iOS após ativar ou desativar.</string>
 </resources>

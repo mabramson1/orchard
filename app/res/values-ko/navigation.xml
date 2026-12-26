@@ -38,7 +38,7 @@
     <string name="companion_on">디스플레이 켜짐</string>
     <string name="companion_open">Apple Watch 열기</string>
     <string name="companion_pip">플로팅</string>
-    <string name="companion_pip_failed">화면 속 화면(PiP)을 사용할 수 없습니다. Android에서 iDroid 권한을 확인하세요.</string>
+    <string name="companion_pip_failed">화면 속 화면(PiP)을 사용할 수 없습니다. Android에서 Orchard 권한을 확인하세요.</string>
     <string name="companion_received">원격 패널이 버튼 입력을 수신했습니다. %1$s.</string>
     <string name="companion_refresh">새로 고침</string>
     <string name="companion_remote">원격 제어</string>
