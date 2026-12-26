@@ -104,6 +104,26 @@
             android:name=".WatchSettings"
             android:authorities="io.github.mabramson1.orchard.watchsettings"
             android:exported="false" />
+        <!-- "Send to iOS" for selected or shared text: onto iOS's clipboard (ClipToIosActivity). -->
+        <activity
+            android:name=".ClipToIosActivity"
+            android:exported="true"
+            android:label="@string/clip_target"
+            android:icon="@mipmap/ic_launcher"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:taskAffinity=""
+            android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
         <!-- The App Library (AppLibraryActivity): apps for iOS from AltStore-format sources. -->
         <activity
             android:name=".AppLibraryActivity"

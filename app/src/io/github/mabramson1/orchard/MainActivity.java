@@ -1490,6 +1490,7 @@ public class MainActivity extends Activity {
         if (mic != null) mic.focus(resumed && hasFocus && !isInPictureInPictureMode());
         bluetooth.focus(resumed && hasFocus && !isInPictureInPictureMode());
         if (hasFocus) GuestClipboard.onPanelFocus(this);
+        if (hasFocus) GuestClipboard.autoPush(this);  // Orchard: Android's new clipboard text to iOS, if on
         inputFocus(panelHasFocus() && resumed && !isInPictureInPictureMode());
         if (hasFocus) {
             if (decor != null) decor.removeCallbacks(releaseKeysIfUnfocused);
@@ -1871,6 +1872,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onStop() {
+        GuestClipboard.autoPull(this);  // Orchard: iOS's clipboard text to Android as you leave, if on
         if (timerWake != null) { timerWake.stop(); timerWake = null; }
         started = false;
         lockEntryPending = true;  // coming back from here is an entry

@@ -212,6 +212,11 @@ final class GuestQuickActions {
             button(companion, R.drawable.nav_remote, R.string.companion_remote,
                     () -> CompanionRemote.show(activity, Device.WATCH));
         }
+        if (Device.current(activity) == Device.PHONE) {  // Orchard: the clipboard both ways, two taps
+            LinearLayout clip = row(box);
+            button(clip, R.drawable.nav_clip_to_ios, R.string.clip_send, () -> GuestClipboard.copy(activity, true));
+            button(clip, R.drawable.nav_clip_to_android, R.string.clip_get, () -> GuestClipboard.copy(activity, false));
+        }
         LinearLayout orchard = row(box);  // Orchard: the App Library without leaving iOS
         button(orchard, R.drawable.nav_library, R.string.library_title,
                 () -> activity.startActivity(new Intent(activity, AppLibraryActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));

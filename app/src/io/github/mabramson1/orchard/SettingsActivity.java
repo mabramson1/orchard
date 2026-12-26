@@ -1909,8 +1909,12 @@ public final class SettingsActivity extends Activity {
         if (current.ios()) {
             row(g, getString(R.string.share_install), getString(current == Device.PAD ? R.string.share_detail_pad : R.string.share_detail),
                     v -> Installer.manageHelper(this, current));
-            if (current == Device.PHONE)
+            if (current == Device.PHONE) {
                 row(g, getString(R.string.clip_title), getString(R.string.clip_detail), v -> GuestClipboard.menu(this));
+                // Orchard: automatic sync both ways (ClipboardSync).
+                ui.switchRow(g, getString(R.string.clip_auto), getString(R.string.clip_auto_detail),
+                        ClipboardSync.enabled(this), (b, on) -> ClipboardSync.setEnabled(this, on));
+            }
             row(g, getString(R.string.folder_title), getString(R.string.folder_detail),
                     v -> AndroidFolder.choose(this, current));
         }

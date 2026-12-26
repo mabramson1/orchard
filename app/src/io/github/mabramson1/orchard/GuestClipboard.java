@@ -4,6 +4,7 @@ package io.github.mabramson1.orchard;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
@@ -100,6 +101,105 @@ final class GuestClipboard {
         }
     }
 
+    // ---- Orchard: text from elsewhere, and automatic sync (ClipboardSync owns the setting) ----
+
+    /**
+     * Puts `text` on iOS's clipboard (the selection menu's and share sheet's "Send to iOS"):
+     * a toast says how it went, and `done` runs on the main thread after.
+     */
+    static void send(Activity a, String text, Runnable done) {
+        if (busy || text == null || text.isEmpty()) {
+            if (!busy) Toast.makeText(a, R.string.clip_failed, Toast.LENGTH_SHORT).show();
+            if (done != null) done.run();
+            return;
+        }
+        busy = true;
+        new Thread(() -> {
+            int result;
+            try { result = launch(a, text, new byte[LIMIT]); }
+            catch (IOException | ErrnoException ex) { result = 0; }
+            int count = result;
+            ui.post(() -> {
+                busy = false;
+                if (count > 0) ClipboardSync.sent(a, text);
+                Toast.makeText(a, count < 0 ? R.string.clip_long : count == 0 ? R.string.clip_failed
+                        : R.string.clip_sent_ios, Toast.LENGTH_SHORT).show();
+                if (done != null) done.run();
+            });
+        }, "clip-send").start();
+    }
+
+    /**
+     * Automatic sync, Android to iOS: on the panel's focus, Android's clipboard text if it is new
+     * since the last sync. Quiet: no toast. Only while focused, as Android lets an app read the
+     * clipboard then alone.
+     */
+    static void autoPush(MainActivity a) {
+        if (busy || !ClipboardSync.enabled(a) || Device.current(a) != Device.PHONE) return;
+        ClipboardManager manager = a.getSystemService(ClipboardManager.class);
+        android.content.ClipDescription d = manager.getPrimaryClipDescription();
+        if (d == null || !ClipboardSync.newOnAndroid(a, d.getTimestamp())) return;
+        ClipData clip = manager.getPrimaryClip();
+        CharSequence content = clip != null && clip.getItemCount() > 0 ? clip.getItemAt(0).getText() : null;
+        long stamp = d.getTimestamp();
+        if (content == null || content.length() == 0 || ClipboardSync.isLast(a, content.toString())) {
+            ClipboardSync.seenOnAndroid(a, stamp);
+            return;
+        }
+        String text = content.toString();
+        if (text.getBytes(StandardCharsets.UTF_8).length > LIMIT - HEADER) {
+            ClipboardSync.seenOnAndroid(a, stamp);  // too long for the helper: not tried again
+            return;
+        }
+        busy = true;
+        new Thread(() -> {
+            int result;
+            try { result = launch(a, text, new byte[LIMIT]); }
+            catch (IOException | ErrnoException ex) { result = 0; }
+            int count = result;
+            ui.post(() -> {
+                busy = false;
+                if (count > 0) {
+                    ClipboardSync.sent(a, text);
+                    ClipboardSync.seenOnAndroid(a, stamp);
+                }
+            });
+        }, "clip-auto-push").start();
+    }
+
+    /**
+     * Automatic sync, iOS to Android: as the panel goes, iOS's clipboard text, if it is not what
+     * was last synced, onto Android's clipboard. iOS shows its helper for a moment while nobody
+     * looks; an app writes Android's clipboard in the background, only reading needs focus.
+     */
+    static void autoPull(MainActivity a) {
+        if (busy || !ClipboardSync.enabled(a) || Device.current(a) != Device.PHONE || !Kernel.started()) return;
+        busy = true;
+        Context app = a.getApplicationContext();
+        new Thread(() -> {
+            byte[] reply = new byte[LIMIT];
+            int result;
+            try { result = launch(a, "", reply); }
+            catch (IOException | ErrnoException ex) { result = 0; }
+            int count = result;
+            ui.post(() -> {
+                busy = false;
+                if (count <= HEADER) return;
+                String text = new String(reply, HEADER, count - HEADER, StandardCharsets.UTF_8);
+                if (text.isEmpty() || ClipboardSync.isLast(app, text)) return;
+                ClipboardManager m = app.getSystemService(ClipboardManager.class);
+                try {
+                    m.setPrimaryClip(ClipData.newPlainText("iOS", text));
+                } catch (RuntimeException e) {
+                    return;
+                }
+                ClipboardSync.sent(app, text);
+                android.content.ClipDescription d = m.getPrimaryClipDescription();
+                if (d != null) ClipboardSync.seenOnAndroid(app, d.getTimestamp());
+            });
+        }, "clip-auto-pull").start();
+    }
+
     private static void transfer(Activity a, boolean toGuest, Device device) {
         boolean mac = device == Device.MAC;
         ClipboardManager manager = a.getSystemService(ClipboardManager.class);
@@ -125,15 +225,17 @@ final class GuestClipboard {
                     whenFocused(panel -> {
                         busy = false;
                         if (Device.current(panel) != device || (mac && panel != a)) return;
+                        String got = new String(reply, HEADER, count - HEADER, StandardCharsets.UTF_8);
                         panel.getSystemService(ClipboardManager.class).setPrimaryClip(
-                                ClipData.newPlainText(mac ? "macOS" : "iOS", new String(reply, HEADER,
-                                        count - HEADER, StandardCharsets.UTF_8)));
+                                ClipData.newPlainText(mac ? "macOS" : "iOS", got));
+                        if (!mac) ClipboardSync.sent(panel, got);  // Orchard: not echoed back by the sync
                         Toast.makeText(panel, R.string.clip_ok, Toast.LENGTH_SHORT).show();
                     });
                     if (a.hasWindowFocus()) onPanelFocus((MainActivity) a);
                     return;
                 }
                 busy = false;
+                if (toGuest && !mac && count > 0) ClipboardSync.sent(a, text);  // Orchard: as above
                 if (a.isDestroyed() || a.isFinishing() || !a.hasWindowFocus()) return;
                 int tooLong = mac ? R.string.clip_long_mac : R.string.clip_long;
                 Toast.makeText(a, count < 0 ? tooLong : count == 0 ? R.string.clip_failed :
