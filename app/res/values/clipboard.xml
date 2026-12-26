@@ -15,4 +15,6 @@
     <string name="clip_sent_ios">On iOS\'s clipboard: paste it there</string>
     <string name="clip_auto">Sync clipboard automatically</string>
     <string name="clip_auto_detail">New Android text goes to iOS when you open Orchard, and iOS\'s text comes back when you leave. Text only, up to 4 KB, through iDroid Assistant, which comes forward in iOS for a moment and can pause a video playing there. In iOS, set Settings › iDroid Assistant › Paste from Other Apps to Allow, or it asks each time.</string>
+    <string name="tile_clip">Clipboard to iOS</string>
+    <string name="tile_shutdown">Shut down iOS</string>
 </resources>
